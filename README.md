@@ -9,6 +9,8 @@ To deploy and use this service, follow these steps:
 ### 1. Enable Required APIs
 In your Google Cloud Project, enable the Admin SDK API, Cloud Run API as well as the other APIs necessary to build your application:
 ```bash
+export PROJECT_ID=$(gcloud config get-value project)
+
 gcloud services enable admin.googleapis.com --project $PROJECT_ID
 gcloud services enable run.googleapis.com --project $PROJECT_ID
 gcloud services enable cloudbuild.googleapis.com --project $PROJECT_ID
@@ -18,7 +20,6 @@ gcloud services enable cloudresourcemanager.googleapis.com  --project $PROJECT_I
 ### 2. Create a Service Account
 Create a dedicated Service Account for this Cloud Run service:
 ```bash
-export PROJECT_ID=$(gcloud config get-value project)
 export SA_NAME="group-reader-sa"
 export SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 
