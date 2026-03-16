@@ -7,9 +7,12 @@ This is a simple Cloud Run service that exposes an endpoint to list the Google W
 To deploy and use this service, follow these steps:
 
 ### 1. Enable Required APIs
-In your Google Cloud Project, enable the Admin SDK API and Cloud Run API:
+In your Google Cloud Project, enable the Admin SDK API, Cloud Run API as well as the other APIs necessary to build your application:
 ```bash
-gcloud services enable admin.googleapis.com run.googleapis.com cloudbuild.googleapis.com cloudresourcemanager.googleapis.com --project $PROJECT_ID
+gcloud services enable admin.googleapis.com --project $PROJECT_ID
+gcloud services enable run.googleapis.com --project $PROJECT_ID
+gcloud services enable cloudbuild.googleapis.com --project $PROJECT_ID
+gcloud services enable cloudresourcemanager.googleapis.com  --project $PROJECT_ID
 ```
 
 ### 2. Create a Service Account
